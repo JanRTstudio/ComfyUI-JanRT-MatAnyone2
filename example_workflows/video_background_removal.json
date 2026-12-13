@@ -1,0 +1,1041 @@
+{
+ "id": "19308df1-838e-4bdc-a6b6-eff0d94ed2b9",
+ "revision": 0,
+ "last_node_id": 19,
+ "last_link_id": 22,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "LoadVideo",
+   "pos": [
+    0,
+    110
+   ],
+   "size": [
+    380,
+    82
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      1
+     ]
+    }
+   ],
+   "widgets_values": [
+    "wind120.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "wind120.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 2,
+   "type": "GetVideoComponents",
+   "pos": [
+    469.99996609157984,
+    110
+   ],
+   "size": [
+    193.530859375,
+    106
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "GetVideoComponents"
+   },
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      2,
+      5
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": null
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      8
+     ]
+    },
+    {
+     "name": "bit_depth",
+     "type": "COMBO",
+     "links": null
+    },
+    {
+     "name": "color_space",
+     "type": "COMBO",
+     "links": null
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "LoadBackgroundRemovalModel",
+   "pos": [
+    469.99996609157984,
+    323.999989827474
+   ],
+   "size": [
+    321.6919921875,
+    58
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadBackgroundRemovalModel"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "bg_model",
+     "type": "BACKGROUND_REMOVAL",
+     "links": [
+      3
+     ]
+    }
+   ],
+   "widgets_values": [
+    "birefnet.safetensors"
+   ],
+   "widgets_values_named": {
+    "bg_removal_name": "birefnet.safetensors"
+   }
+  },
+  {
+   "id": 4,
+   "type": "RemoveBackground",
+   "pos": [
+    881.687520345052,
+    110
+   ],
+   "size": [
+    270,
+    78
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "RemoveBackground"
+   },
+   "inputs": [
+    {
+     "name": "bg_removal_model",
+     "type": "BACKGROUND_REMOVAL",
+     "link": 3
+    },
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      4
+     ]
+    }
+   ],
+   "widgets_values": [
+    1024
+   ],
+   "widgets_values_named": {
+    "resolution": 1024
+   }
+  },
+  {
+   "id": 5,
+   "type": "InvertMask",
+   "pos": [
+    1241.687520345052,
+    110
+   ],
+   "size": [
+    140,
+    26
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "InvertMask"
+   },
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 4
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "JoinImageWithAlpha",
+   "pos": [
+    1471.687520345052,
+    110
+   ],
+   "size": [
+    185.8609375,
+    46
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "JoinImageWithAlpha"
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 5
+    },
+    {
+     "name": "alpha",
+     "type": "MASK",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "SaveWEBM",
+   "pos": [
+    1747.6874118381074,
+    110
+   ],
+   "size": [
+    460,
+    130
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 7
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 8
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "cutout/birefnet",
+    "vp9",
+    24,
+    24
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "cutout/birefnet",
+    "codec": "vp9",
+    "fps": 24,
+    "crf": 24
+   },
+   "bgcolor": "#2a8a80"
+  },
+  {
+   "id": 8,
+   "type": "LoadVideo",
+   "pos": [
+    0,
+    731.999986436632
+   ],
+   "size": [
+    560,
+    82
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "LoadVideo"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VIDEO",
+     "type": "VIDEO",
+     "links": [
+      9
+     ]
+    }
+   ],
+   "widgets_values": [
+    "curls120.mp4",
+    "image"
+   ],
+   "widgets_values_named": {
+    "file": "curls120.mp4",
+    "upload": "image"
+   }
+  },
+  {
+   "id": 9,
+   "type": "GetVideoComponents",
+   "pos": [
+    650,
+    731.999986436632
+   ],
+   "size": [
+    193.530859375,
+    106
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "GetVideoComponents"
+   },
+   "inputs": [
+    {
+     "name": "video",
+     "type": "VIDEO",
+     "link": 9
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [
+      10,
+      16,
+      19
+     ]
+    },
+    {
+     "name": "audio",
+     "type": "AUDIO",
+     "links": null
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "links": [
+      22
+     ]
+    },
+    {
+     "name": "bit_depth",
+     "type": "COMBO",
+     "links": null
+    },
+    {
+     "name": "color_space",
+     "type": "COMBO",
+     "links": null
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "CheckpointLoaderSimple",
+   "pos": [
+    650,
+    945.999976264106
+   ],
+   "size": [
+    270,
+    98
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CheckpointLoaderSimple"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      11
+     ]
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      12
+     ]
+    },
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "sam3.1_multiplex_fp16.safetensors"
+   ],
+   "widgets_values_named": {
+    "ckpt_name": "sam3.1_multiplex_fp16.safetensors"
+   }
+  },
+  {
+   "id": 11,
+   "type": "CLIPTextEncode",
+   "pos": [
+    650,
+    1147.9999627007378
+   ],
+   "size": [
+    340,
+    200
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 12
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      13
+     ]
+    }
+   ],
+   "widgets_values": [
+    "person"
+   ],
+   "widgets_values_named": {
+    "text": "person"
+   }
+  },
+  {
+   "id": 12,
+   "type": "SAM3_VideoTrack",
+   "pos": [
+    1080,
+    731.999986436632
+   ],
+   "size": [
+    275.80859375,
+    166
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SAM3_VideoTrack"
+   },
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 10
+    },
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 11
+    },
+    {
+     "name": "initial_mask",
+     "shape": 7,
+     "type": "MASK",
+     "link": null
+    },
+    {
+     "name": "conditioning",
+     "shape": 7,
+     "type": "CONDITIONING",
+     "link": 13
+    }
+   ],
+   "outputs": [
+    {
+     "name": "track_data",
+     "type": "SAM3_TRACK_DATA",
+     "links": [
+      14
+     ]
+    }
+   ],
+   "widgets_values": [
+    0.5,
+    1,
+    1
+   ],
+   "widgets_values_named": {
+    "detection_threshold": 0.5,
+    "max_objects": 1,
+    "detect_interval": 1
+   }
+  },
+  {
+   "id": 13,
+   "type": "SAM3_TrackToMask",
+   "pos": [
+    1080,
+    1009.9999660915798
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "SAM3_TrackToMask"
+   },
+   "inputs": [
+    {
+     "name": "track_data",
+     "type": "SAM3_TRACK_DATA",
+     "link": 14
+    }
+   ],
+   "outputs": [
+    {
+     "name": "masks",
+     "type": "MASK",
+     "links": [
+      17
+     ]
+    }
+   ],
+   "widgets_values": [
+    ""
+   ],
+   "widgets_values_named": {
+    "object_indices": ""
+   }
+  },
+  {
+   "id": 14,
+   "type": "JanRTLoadMatAnyone2",
+   "pos": [
+    1445.7969835069443,
+    731.999986436632
+   ],
+   "size": [
+    270,
+    58
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "JanRTLoadMatAnyone2"
+   },
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MATANYONE2_MODEL",
+     "type": "MATANYONE2_MODEL",
+     "links": [
+      15
+     ]
+    }
+   ],
+   "widgets_values": [
+    "matanyone2.pth"
+   ],
+   "widgets_values_named": {
+    "model_name": "matanyone2.pth"
+   }
+  },
+  {
+   "id": 15,
+   "type": "JanRTMatAnyone2VideoMatte",
+   "pos": [
+    1445.7969835069443,
+    893.999989827474
+   ],
+   "size": [
+    271.358984375,
+    194
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "JanRTMatAnyone2VideoMatte"
+   },
+   "inputs": [
+    {
+     "name": "matanyone2_model",
+     "type": "MATANYONE2_MODEL",
+     "link": 15
+    },
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 16
+    },
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 17
+    }
+   ],
+   "outputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "links": [
+      18
+     ]
+    }
+   ],
+   "widgets_values": [
+    0,
+    10,
+    10,
+    10,
+    -1
+   ],
+   "widgets_values_named": {
+    "mask_frame": 0,
+    "n_warmup": 10,
+    "r_erode": 10,
+    "r_dilate": 10,
+    "max_size": -1
+   }
+  },
+  {
+   "id": 16,
+   "type": "InvertMask",
+   "pos": [
+    1807.141384548611,
+    731.999986436632
+   ],
+   "size": [
+    140,
+    26
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "InvertMask"
+   },
+   "inputs": [
+    {
+     "name": "mask",
+     "type": "MASK",
+     "link": 18
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "type": "JoinImageWithAlpha",
+   "pos": [
+    2037.141384548611,
+    731.999986436632
+   ],
+   "size": [
+    185.8609375,
+    46
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "properties": {
+    "Node name for S&R": "JoinImageWithAlpha"
+   },
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 19
+    },
+    {
+     "name": "alpha",
+     "type": "MASK",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      21
+     ]
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "type": "SaveWEBM",
+   "pos": [
+    2313.1418185763887,
+    731.999986436632
+   ],
+   "size": [
+    640,
+    130
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "properties": {},
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 21
+    },
+    {
+     "name": "fps",
+     "type": "FLOAT",
+     "widget": {
+      "name": "fps"
+     },
+     "link": 22
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": null
+    }
+   ],
+   "widgets_values": [
+    "cutout/matanyone2",
+    "vp9",
+    24,
+    24
+   ],
+   "widgets_values_named": {
+    "filename_prefix": "cutout/matanyone2",
+    "codec": "vp9",
+    "fps": 24,
+    "crf": 24
+   },
+   "bgcolor": "#2a8a80"
+  },
+  {
+   "id": 19,
+   "type": "MarkdownNote",
+   "pos": [
+    -50,
+    -420
+   ],
+   "size": [
+    760,
+    360
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "title": "How to use (JanRT Studio)",
+   "properties": {},
+   "widgets_values": [
+    "## Video background removal, 2 ways (JanRT Studio)\nCore ComfyUI (v0.48.0 or newer) + our MatAnyone 2 node (ComfyUI-JanRT-MatAnyone2 v0.1.0). Put wind120.mp4 and curls120.mp4 in ComfyUI's input folder. Models: see the README.\nRun one group at a time: click its Save WEBM node, then the play button on the selection toolbar.\n\n1. **BiRefNet, frame by frame (top)**: core Remove Background on every frame. Best for hair on a plain background, and nothing extra to install.\n2. **SAM 3.1 + MatAnyone 2 (bottom)**: for dark rooms, busy walls and products. Type what to keep into SAM 3.1 (\"person\", \"bouquet\"); MatAnyone 2 carries its mask through the clip. Set `mask_frame` to the frame where the subject shows the most: it runs both ways from there.\n\nKeep Remove Background at 1024 for video: 2048 filled a 16 GB card.\nThe cutouts are WEBM (VP9) with transparency. MatAnyone 2 is non-commercial (NTU S-Lab License 1.0)."
+   ],
+   "color": "#222",
+   "bgcolor": "#000"
+  }
+ ],
+ "links": [
+  [
+   1,
+   1,
+   0,
+   2,
+   0,
+   "VIDEO"
+  ],
+  [
+   2,
+   2,
+   0,
+   4,
+   1,
+   "IMAGE"
+  ],
+  [
+   3,
+   3,
+   0,
+   4,
+   0,
+   "BACKGROUND_REMOVAL"
+  ],
+  [
+   4,
+   4,
+   0,
+   5,
+   0,
+   "MASK"
+  ],
+  [
+   5,
+   2,
+   0,
+   6,
+   0,
+   "IMAGE"
+  ],
+  [
+   6,
+   5,
+   0,
+   6,
+   1,
+   "MASK"
+  ],
+  [
+   7,
+   6,
+   0,
+   7,
+   0,
+   "IMAGE"
+  ],
+  [
+   8,
+   2,
+   2,
+   7,
+   1,
+   "FLOAT"
+  ],
+  [
+   9,
+   8,
+   0,
+   9,
+   0,
+   "VIDEO"
+  ],
+  [
+   10,
+   9,
+   0,
+   12,
+   0,
+   "IMAGE"
+  ],
+  [
+   11,
+   10,
+   0,
+   12,
+   1,
+   "MODEL"
+  ],
+  [
+   12,
+   10,
+   1,
+   11,
+   0,
+   "CLIP"
+  ],
+  [
+   13,
+   11,
+   0,
+   12,
+   3,
+   "CONDITIONING"
+  ],
+  [
+   14,
+   12,
+   0,
+   13,
+   0,
+   "SAM3_TRACK_DATA"
+  ],
+  [
+   15,
+   14,
+   0,
+   15,
+   0,
+   "MATANYONE2_MODEL"
+  ],
+  [
+   16,
+   9,
+   0,
+   15,
+   1,
+   "IMAGE"
+  ],
+  [
+   17,
+   13,
+   0,
+   15,
+   2,
+   "MASK"
+  ],
+  [
+   18,
+   15,
+   0,
+   16,
+   0,
+   "MASK"
+  ],
+  [
+   19,
+   9,
+   0,
+   17,
+   0,
+   "IMAGE"
+  ],
+  [
+   20,
+   16,
+   0,
+   17,
+   1,
+   "MASK"
+  ],
+  [
+   21,
+   17,
+   0,
+   18,
+   0,
+   "IMAGE"
+  ],
+  [
+   22,
+   9,
+   2,
+   18,
+   1,
+   "FLOAT"
+  ]
+ ],
+ "groups": [
+  {
+   "id": "#3f6e8c",
+   "title": "BiRefNet  ·  frame by frame",
+   "bounding": [
+    -50,
+    0,
+    2307.6874118381074,
+    501.99998643663196
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  },
+  {
+   "id": "#7a5a24",
+   "title": "SAM 3.1 + MatAnyone 2  ·  for hard clips",
+   "bounding": [
+    -50,
+    621.999986436632,
+    3053.1418185763887,
+    815.9999762641058
+   ],
+   "color": "#3f789e",
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.75,
+   "offset": [
+    157,
+    560
+   ]
+  },
+  "frontendVersion": "1.61.13"
+ },
+ "version": 0.4
+}

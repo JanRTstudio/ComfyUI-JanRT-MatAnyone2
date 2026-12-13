@@ -1,0 +1,9 @@
+[project]
+name = "comfyui-janrt-matanyone2"
+description = "MatAnyone 2 video matting (pq-yang, non-commercial) in ComfyUI: a small, offline, pinned node. Frames + one mask in, a soft matte per frame out."
+version = "0.1.0"
+license = { file = "LICENSE" }
+dependencies = ["omegaconf", "imageio", "opencv-python-headless", "huggingface_hub", "tqdm"]
+
+[project.urls]
+Repository = "https://github.com/JanRTstudio/ComfyUI-JanRT-MatAnyone2"

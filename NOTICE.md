@@ -1,0 +1,5 @@
+# Notices
+
+- `matanyone2/` is the MatAnyone 2 code from **pq-yang/MatAnyone2** (https://github.com/pq-yang/MatAnyone2), commit `0079197acd6d16a741f71558809c06c586c579e0`, copied unchanged (the network, inference core, utilities and configs; not the training, evaluation or demo code). Copyright 2023 S-Lab; NTU S-Lab License 1.0, non-commercial: see `LICENSE_MatAnyone2_S-Lab.txt`.
+- `nodes.py` and `__init__.py` are ours (MIT, JanRT Studio). The matte replays the official `InferenceCore.process_video`: warm-up frames, the mask grown and shrunk with the official `gen_dilate`/`gen_erosion`, first-frame prediction during warm-up. On our test clips the masks are identical to the official script's on every frame (same frames in). Running forward and backward from a key frame is the recipe discussed in pq-yang/MatAnyone issue #22; in our tests it kept a sneaker's side panel on every frame where a first-frame mask lost it on 76 of 120.
+- Weights are not included: `matanyone2.pth` is the authors' v1.0.0 release (same licence).
